@@ -70,11 +70,8 @@
     const url = mediaUrl(clip);
     const name = friendlyName(clip);
     if (/^https?:/i.test(url) && !/github\.com/i.test(url)) {
-      // Ask the host (Cloudflare R2) to send it as an attachment so the
-      // browser saves the file instead of opening a new tab.
-      return `${url}?response-content-disposition=${encodeURIComponent(
-        `attachment; filename="${name}"`
-      )}`;
+      // Our Pages Function honours ?dl=1 by sending Content-Disposition: attachment.
+      return url + (url.includes("?") ? "&" : "?") + "dl=1";
     }
     return url;
   }
